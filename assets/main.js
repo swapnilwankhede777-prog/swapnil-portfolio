@@ -49,7 +49,8 @@ $$('button',f).forEach(function(b){b.addEventListener('click',function(){var k=b
 $$('.sw-pc',scope).forEach(function(c){var show=k==='all'||c.getAttribute('data-cat')===k;c.hidden=!show;if(show){c.classList.remove('sw-pop');void c.offsetWidth;c.classList.add('sw-pop')}});
 if(window.ScrollTrigger)window.ScrollTrigger.refresh()})})})}
 function boot(){$$('.sw-title').forEach(function(t){var ch=split(t);if(!t.__g){t.__g=1;gradientChars($$('.sw-g .sw-ch',t))}});
-progress();particles();typer();tilt();mag();cursor();heroMouse();copy();filters()}
+progress();particles();typer();tilt();mag();cursor();heroMouse();copy();filters();footerWordGlow()
+}
 function motion(){
 var g=window.gsap,ST=window.ScrollTrigger;if(!g||!ST)return;g.registerPlugin(ST);
 var root=$('.sw-page.on')||d,scope=root===d?d.body:root;
@@ -106,3 +107,7 @@ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m.value.trim())){s.textContent='Please ent
 var sub='Project enquiry: '+t.value,body='Name: '+n.value.trim()+'\nEmail: '+m.value.trim()+'\nProject type: '+t.value+'\n\n'+g.value.trim();
 s.textContent='Opening your email app. If nothing opens, email swapnilwankhede777@gmail.com directly.';
 location.href='mailto:swapnilwankhede777@gmail.com?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)})})();
+(function(){
+function footerWordGlow(){if(reduce)return;$$('.sw-ftr-word').forEach(function(el){if(el.__swGlow)return;el.__swGlow=1;el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');el.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')});el.addEventListener('pointerleave',function(){el.style.setProperty('--mx','50%');el.style.setProperty('--my','50%')})})}
+footerWordGlow();
+})();
